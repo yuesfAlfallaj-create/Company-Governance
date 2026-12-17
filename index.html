@@ -2,59 +2,46 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محرك البحث للأنظمة</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      text-align: center;
-      padding: 40px;
-      background-color: #f9f9f9;
-    }
-    input[type="text"] {
-      width: 60%;
-      padding: 10px;
-      font-size: 18px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-    }
-    button {
-      padding: 10px 20px;
-      font-size: 18px;
-      border: none;
-      background-color: #1a73e8;
-      color: white;
-      border-radius: 6px;
-      margin-right: 10px;
-      cursor: pointer;
-    }
-    h1 {
-      color: #333;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>منصة الحوكمة</title>
+  <meta name="description" content="منصة إدارة الحوكمة: المجلس واللجان، الاجتماعات والقرارات، الالتزامات النظامية، السياسات والإفصاحات." />
+  <meta name="theme-color" content="#0f3d3e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="assets/app.css" />
 </head>
 <body>
-  <h1>محرك البحث في الأنظمة واللوائح</h1>
-  <p>أدخل الكلمة أو الموضوع الذي تبحث عنه، وسيتم عرض النتائج من الجهات الرسمية</p>
-  <input type="text" id="query" placeholder="مثال: الحوكمة، نصاب الجمعية، الإفصاح..." />
-  <br><br>
-  <button onclick="searchCMA()">هيئة السوق المالية 📜</button>
-  <button onclick="searchIA()">هيئة التأمين 🛡️</button>
-  <button onclick="searchMC()">وزارة التجارة 🏛️</button>
+  <aside id="sidebar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" width="36" height="36" />
+      <div><b id="orgName">منصة الحوكمة</b><small>إدارة الحوكمة والامتثال</small></div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <div id="scrim"></div>
 
-  <script>
-    function searchCMA() {
-      const q = document.getElementById("query").value;
-      window.open(`https://cma.org.sa/search/Pages/default.aspx?k=${encodeURIComponent(q)}`, "_blank");
-    }
-    function searchIA() {
-      const q = document.getElementById("query").value;
-      window.open(`https://ia.gov.sa/ar-sa/SearchCenter/Pages/Results.aspx?k=${encodeURIComponent(q)}`, "_blank");
-    }
-    function searchMC() {
-      const q = document.getElementById("query").value;
-      window.open(`https://mci.gov.sa/ar/pages/search.aspx?k=${encodeURIComponent(q)}`, "_blank");
-    }
-  </script>
+  <main>
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="القائمة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <div class="titles"><h1 id="pageTitle"></h1><small id="pageSub"></small></div>
+      <form id="gsForm" class="search gsearch" role="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="gq" type="search" placeholder="بحث شامل في المنصة…  (Ctrl+K)" />
+      </form>
+      <button id="sync" class="sync"></button>
+      <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </header>
+    <div id="view"></div>
+  </main>
+
+  <div id="modal" hidden></div>
+  <div id="toasts"></div>
+
+  <noscript>يتطلب تشغيل المنصة تفعيل JavaScript.</noscript>
+  <script src="assets/schema.js"></script>
+  <script src="assets/store.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
