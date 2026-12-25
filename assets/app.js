@@ -154,6 +154,7 @@
     { id: 'laws', group: 'tools', icon: 'scale', label: 'البحث في الأنظمة', href: '#/laws' },
     { id: 'log', group: 'tools', icon: 'clock', label: 'سجل النشاط', href: '#/log' },
     { id: 'settings', group: 'tools', icon: 'settings', label: 'الإعدادات وقاعدة البيانات', href: '#/settings' },
+    { id: 'guide', group: 'tools', icon: 'book', label: 'دليل الاستخدام', href: 'guide.html' },
   ];
 
   function alertCount(col) {
@@ -255,7 +256,8 @@
         <li><a href="#/settings">اكتب اسم المنشأة واسمك</a> ليظهر في سجل النشاط.</li>
         <li><a href="#/settings">اربط ملف قاعدة البيانات في المجلد المشترك</a> ليعمل عليه الفريق كاملاً.</li>
         <li><a href="#/settings">حمّل قوالب الالتزامات النظامية</a> ثم أضف الأعضاء واللجان والاجتماعات.</li>
-      </ol></section>`;
+      </ol>
+      <p class="small">تحتاج مساعدة؟ <a href="guide.html">اقرأ دليل الاستخدام المفصّل</a>.</p></section>`;
   }
 
   function indicators() {
