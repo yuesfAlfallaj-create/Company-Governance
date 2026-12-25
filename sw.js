@@ -1,6 +1,6 @@
 /* يعمل التطبيق دون اتصال: الملفات تُخدم من الذاكرة وتُحدّث في الخلفية */
-const CACHE = 'gov-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/app.css', 'assets/schema.js', 'assets/store.js', 'assets/app.js', 'assets/icon.svg', 'assets/icon-192.png'];
+const CACHE = 'gov-v2';
+const SHELL = ['./', 'index.html', 'guide.html', 'manifest.webmanifest', 'assets/app.css', 'assets/schema.js', 'assets/store.js', 'assets/app.js', 'assets/icon.svg', 'assets/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
